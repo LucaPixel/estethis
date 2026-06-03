@@ -26,7 +26,8 @@ public class Demo3Application {
         String username = userInfo.length > 0 ? URLDecoder.decode(userInfo[0], StandardCharsets.UTF_8) : "";
         String password = userInfo.length > 1 ? URLDecoder.decode(userInfo[1], StandardCharsets.UTF_8) : "";
         String query = uri.getRawQuery();
-        String jdbcUrl = "jdbc:postgresql://" + uri.getHost() + ":" + uri.getPort() + uri.getPath()
+        String port = uri.getPort() == -1 ? "" : ":" + uri.getPort();
+        String jdbcUrl = "jdbc:postgresql://" + uri.getHost() + port + uri.getPath()
                 + (query == null || query.isBlank() ? "" : "?" + query);
 
         System.setProperty("spring.datasource.url", jdbcUrl);
