@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: calendar-event-manager-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: SERVER_SSL_ENABLED
+        value: "false"
+      - key: APP_AUTH_TOKEN_SECRET
+        generateValue: true
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DATABASE_URL
+        sync: false

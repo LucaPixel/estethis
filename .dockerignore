@@ -1,0 +1,9 @@
+.gradle
+.idea
+build
+Calendar Event Manager UI/node_modules
+Calendar Event Manager UI/dist
+Calendar Event Manager UI/test-results
+test-results
+*.log
+*.err
